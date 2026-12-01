@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { projects, projectGroups } from "../src/data/landing.ts";
 
-assert.equal(projects.length, 19);
-assert.equal(new Set(projects.map((p) => p.slug)).size, 19);
+assert.equal(projects.length, 23);
+assert.equal(new Set(projects.map((p) => p.slug)).size, 23);
 assert.deepEqual(
   projects.filter((p) => p.featured).map((p) => p.domain),
   [
@@ -15,7 +15,31 @@ assert.deepEqual(
   ],
 );
 // Image-only projects: shown as a screenshot, never linked or embedded.
-const imageOnly = ["nnm", "apo-crm", "smiley", "twhe", "aestec", "muztea"];
+const imageOnly = [
+  "nnm",
+  "apo-crm",
+  "smiley",
+  "twhe",
+  "aestec",
+  "muztea",
+  "uoe",
+  "rid",
+  "htm",
+  "ipipac",
+];
+// No screenshot yet: the card and a one-image gallery show a placeholder.
+const placeholders = ["uoe", "ipipac"];
+assert.deepEqual(
+  projects.filter((p) => p.placeholder).map((p) => p.slug),
+  placeholders,
+);
+// Every project states the year it was built, except where it is not known.
+assert.deepEqual(
+  projects.filter((p) => !p.year).map((p) => p.slug),
+  ["franchise-expo", "dentalland"],
+);
+for (const p of projects)
+  if (p.year) assert(p.year >= 2015 && p.year <= 2026, `${p.slug} year`);
 assert.deepEqual(
   projects.filter((p) => p.imageOnly).map((p) => p.slug),
   imageOnly,
@@ -48,8 +72,9 @@ for (const slug of imageOnly) {
   gallery[slug] = (await readdir(`src/assets/work/gallery/${slug}`)).filter(
     (f) => f.endsWith(".webp"),
   ).length;
+  const [min, max] = placeholders.includes(slug) ? [1, 1] : [6, 7];
   assert(
-    gallery[slug] >= 6 && gallery[slug] <= 7,
+    gallery[slug] >= min && gallery[slug] <= max,
     `${slug} gallery has ${gallery[slug]} images`,
   );
 }
@@ -88,6 +113,15 @@ for (const [locale, path, root] of [
   assert.equal(cards.length, workProjects.length, `${locale}: card count`);
   assert(!html.includes('data-slug="smartsme"'));
   assert(!html.includes("work-card--"), `${locale}: uniform cards`);
+  for (const p of workProjects) {
+    const card = html.split(`data-slug="${p.slug}"`)[1].split("</button>")[0];
+    const label = card.match(/data-card="label">([^<]*)</)[1].trim();
+    assert.equal(
+      label.endsWith(` · ${p.year}`),
+      !!p.year,
+      `${locale}: ${p.slug} year`,
+    );
+  }
   assert.deepEqual(
     [...html.matchAll(/data-card="label">\s*(\d\d) \//g)].map((m) => m[1]),
     workProjects.map((_, i) => String(i + 1).padStart(2, "0")),
