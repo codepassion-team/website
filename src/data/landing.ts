@@ -535,7 +535,7 @@ export const projects: Project[] = [
     group: "platforms",
     kind: "internal",
     imageOnly: true,
-    placeholder: true,
+    // Screenshots from a local run (Firebase Emulator) with fictional mock data.
     featured: false,
     description:
       "Booking system for access to the IP IPAC patent and science journal databases.",
