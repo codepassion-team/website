@@ -486,7 +486,7 @@ export const projects: Project[] = [
     group: "platforms",
     kind: "internal",
     imageOnly: true,
-    placeholder: true,
+    // Screenshots from a local run with fictional mock data.
     featured: false,
     description:
       "Recruitment system for UOE4289: candidates, CVs and client companies.",

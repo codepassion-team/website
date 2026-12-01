@@ -28,7 +28,7 @@ const imageOnly = [
   "ipipac",
 ];
 // No screenshot yet: the card and a one-image gallery show a placeholder.
-const placeholders = ["uoe", "ipipac"];
+const placeholders = ["ipipac"];
 assert.deepEqual(
   projects.filter((p) => p.placeholder).map((p) => p.slug),
   placeholders,
