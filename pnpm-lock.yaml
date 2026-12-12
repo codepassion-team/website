@@ -39,9 +39,6 @@ dependencies:
   '@radix-ui/react-slot':
     specifier: ^1.2.4
     version: 1.3.3(@types/react@18.3.31)(react@18.3.1)
-  astro-imagetools:
-    specifier: ^0.9.0
-    version: 0.9.0(astro@4.16.19)
   class-variance-authority:
     specifier: ^0.7.1
     version: 0.7.1
@@ -1972,25 +1969,6 @@ packages:
 
   /astro-imagetools@0.6.17(astro@4.16.19):
     resolution: {integrity: sha512-it0E/7tNKPdZ8UhPrSo861URKdxZFYAj4OSveyBZ7WRBWr7sA/1UT+kXAT0po9zuOyhIqxG1gmkYbu8gtWIFNw==}
-    engines: {node: ^14.15.0 || >=16.0.0}
-    peerDependencies:
-      astro: '>=0.26 || >=1.0.0-beta'
-    dependencies:
-      '@astropub/codecs': 0.4.4
-      astro: 4.16.19(sass@1.105.0)(typescript@5.9.3)
-      file-type: 17.1.6
-      find-cache-dir: 3.3.2
-      find-up: 6.3.0
-      object-hash: 3.0.0
-      potrace: 2.1.8
-    optionalDependencies:
-      imagetools-core: 3.0.2
-    transitivePeerDependencies:
-      - debug
-    dev: false
-
-  /astro-imagetools@0.9.0(astro@4.16.19):
-    resolution: {integrity: sha512-iZCSiUbFr0h8HSyX2Fl/hzc3RlmVjNstWwsZZSyQKW9vRmMny/bd3qL3p8wuC6ISsAvtHfVnJLmorhhRhwVOcw==}
     engines: {node: ^14.15.0 || >=16.0.0}
     peerDependencies:
       astro: '>=0.26 || >=1.0.0-beta'
