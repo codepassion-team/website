@@ -77,5 +77,5 @@ Use a single-context layout rooted at `CONTEXT.md` and `docs/adr/` (create them 
 
 ## Conventions
 
-Branch, commit and PR per the `c9n-git-branching`, `c9n-commit-messages` and `c9n-pull-requests` Skills.
+Branch, commit and PR per the `c9n-pr` Skill.
 `CLAUDE.md` only imports this file. Keep this file under 200 lines.
