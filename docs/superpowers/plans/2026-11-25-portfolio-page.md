@@ -17,7 +17,7 @@
 - Never invent client facts. Descriptions state only what the site visibly is. Tech tags only when confirmed from the project's repo.
 - The home page HTML must stay the same except for the new "View all work" link and the footer "Our work" link. `node scripts/check-landing.mjs` stays green throughout.
 - Honour `prefers-reduced-motion`: no transforms or transitions on cards or filter when it is set.
-- Every commit: `npx --yes pnpm@8.7.1 run build && for f in scripts/check-*.mjs; do node $f || exit 1; done`. Conventional Commits (`c9n-commit-messages`).
+- Every commit: `npx --yes pnpm@8.7.1 run build && for f in scripts/check-*.mjs; do node $f || exit 1; done`. Conventional Commits (`c9n-pr`).
 - Run `npx --yes pnpm@8.7.1 install --frozen-lockfile` once first (no `node_modules` yet).
 
 ## Review Focus
@@ -246,4 +246,4 @@ for (const [path, href] of [["dist/index.html","/work/"],["dist/en/index.html","
 - [ ] **Step 2:** Compare against the home page in the same viewport: same heading scale, spacing and border tone. Check Thai line breaks in the h1, descriptions and CTA. Adjust `size` values so no two neighbours look alike and the grid has no holes at 1440 under All.
 - [ ] **Step 3:** Run `/impeccable` critique on `/work/`. Apply fixes that stay inside the constraints.
 - [ ] **Step 4:** Build and run all checks. Commit `style(work): polish portfolio layout`.
-- [ ] **Step 5:** Show the user screenshots at desktop, tablet and mobile. Open a PR only when asked (`c9n-pull-requests`).
+- [ ] **Step 5:** Show the user screenshots at desktop, tablet and mobile. Open a PR only when asked (`c9n-pr`).
