@@ -1,0 +1,7 @@
+# Cloudflare Pages redirects (issue #54). Specific rules before the splat.
+/courses/ai-fluency-for-executives   https://academy.codepassion.co/courses/ai-fluency-for-executives/ 301
+/courses/ai-fluency-for-executives/  https://academy.codepassion.co/courses/ai-fluency-for-executives/ 301
+/courses/ai-fluency-for-*            https://academy.codepassion.co/courses/ai-fluency-for-executives/ 301
+# Temporary: a careers page may open later.
+/careers                             /#contact 302
+/careers/                            /#contact 302
