@@ -1,5 +1,5 @@
 // Build-output check for issue #54: no internal link may point at a 404, and
-// the course redirect must be a single HTTP 301/308 hop configured in Vercel.
+// the course redirect must be a single HTTP 301 hop in Cloudflare Pages _redirects.
 // Run after `npm run build`: node scripts/check-links.mjs
 import assert from "node:assert/strict";
 import { access, readFile, readdir } from "node:fs/promises";
@@ -30,7 +30,7 @@ async function exists(path) {
   }
 }
 
-// Map a site path to the file Vercel would serve for it, or null.
+// Map a site path to the file the host would serve for it, or null.
 async function resolve(pathname) {
   const clean = decodeURIComponent(pathname).replace(/^\/+/, "");
   const candidates =
@@ -95,20 +95,26 @@ for (const [page, html] of htmlByFile)
     `${relative(DIST, page)} still links to /careers`,
   );
 
-// Course redirect: HTTP redirects in vercel.json, not a meta-refresh page.
+// Course redirect: HTTP redirects in Cloudflare Pages `_redirects` (the site's
+// host), not a meta-refresh page. Read the copy that ships in dist/.
 assert(
   !(await exists("public/courses/ai-fluency-for-executives/index.html")),
-  "remove the meta-refresh page; vercel.json redirects replace it",
+  "remove the meta-refresh page; _redirects replaces it",
 );
-const vercel = JSON.parse(await readFile("vercel.json", "utf8"));
-assert.deepEqual(vercel.regions, ["sin1"], "keep the existing Vercel region");
-const redirects = vercel.redirects ?? [];
+const redirects = (await readFile(join(DIST, "_redirects"), "utf8"))
+  .split("\n")
+  .map((line) => line.trim())
+  .filter((line) => line && !line.startsWith("#"))
+  .map((line) => {
+    const [source, destination, status] = line.split(/\s+/);
+    return { source, destination, status: Number(status) };
+  });
 const find = (source) => redirects.findIndex((r) => r.source === source);
 
 for (const source of [
   "/courses/ai-fluency-for-executives",
   "/courses/ai-fluency-for-executives/",
-  "/courses/ai-fluency-for-:rest*",
+  "/courses/ai-fluency-for-*",
 ]) {
   const rule = redirects[find(source)];
   assert(rule, `missing redirect for ${source}`);
@@ -117,19 +123,21 @@ for (const source of [
     ACADEMY_COURSE,
     `${source} must land in one hop`,
   );
-  assert.equal(rule.permanent, true, `${source} must be permanent`);
+  assert.equal(rule.status, 301, `${source} must be permanent`);
 }
 assert(
   find("/courses/ai-fluency-for-executives") <
-    find("/courses/ai-fluency-for-:rest*") &&
+    find("/courses/ai-fluency-for-*") &&
     find("/courses/ai-fluency-for-executives/") <
-      find("/courses/ai-fluency-for-:rest*"),
-  "specific course rules must come before the wildcard",
+      find("/courses/ai-fluency-for-*"),
+  "specific course rules must come before the splat",
 );
 
-const careers = redirects[find("/careers")];
-assert(careers, "missing redirect for /careers");
-assert.equal(careers.destination, "/#contact");
-assert.equal(careers.permanent, false, "/careers redirect stays temporary");
+for (const source of ["/careers", "/careers/"]) {
+  const rule = redirects[find(source)];
+  assert(rule, `missing redirect for ${source}`);
+  assert.equal(rule.destination, "/#contact");
+  assert.equal(rule.status, 302, `${source} redirect stays temporary`);
+}
 
 console.log(`check-links: ${pages.length} pages, no broken internal links`);

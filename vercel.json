@@ -1,25 +1,3 @@
 {
-  "regions": ["sin1"],
-  "redirects": [
-    {
-      "source": "/courses/ai-fluency-for-executives",
-      "destination": "https://academy.codepassion.co/courses/ai-fluency-for-executives/",
-      "permanent": true
-    },
-    {
-      "source": "/courses/ai-fluency-for-executives/",
-      "destination": "https://academy.codepassion.co/courses/ai-fluency-for-executives/",
-      "permanent": true
-    },
-    {
-      "source": "/courses/ai-fluency-for-:rest*",
-      "destination": "https://academy.codepassion.co/courses/ai-fluency-for-executives/",
-      "permanent": true
-    },
-    {
-      "source": "/careers",
-      "destination": "/#contact",
-      "permanent": false
-    }
-  ]
+  "regions": ["sin1"]
 }
