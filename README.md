@@ -45,6 +45,6 @@ The content check examines the built Thai and English pages, local asset referen
 | Story scroll timing | `src/scripts/story-timeline.ts` |
 | Architecture drawing and arrow connectors | `src/scripts/architecture.ts`, `src/scripts/story-connector.ts` |
 | Customer logo masters and optimized site assets | `public/logos/`, `public/media/logos/` |
-| Brand and certification assets | `public/brand/`, `public/certifications/` |
+| Brand and certification assets | `public/brand/`, `src/assets/brand/`, `public/certifications/` |
 
 See [the handoff](docs/design/HANDOFF.md) for detailed production notes and known limitations. Issue-tracker, triage-label, and domain-documentation conventions are in `docs/agents/`; the root `CLAUDE.md` points engineering skills to them.

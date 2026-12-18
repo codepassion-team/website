@@ -6,6 +6,9 @@ import { defineConfig } from "astro/config";
 export default defineConfig({
   site: "https://codepassion.co/",
   vite: {
+    build: {
+      sourcemap: true,
+    },
     ssr: {
       external: ['svgo'],
     },
