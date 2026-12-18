@@ -105,6 +105,7 @@ export async function setupHeroShader() {
   const canvas = document.getElementById("hero-shader");
   if (!(canvas instanceof HTMLCanvasElement)) return;
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (window.matchMedia("(max-width: 768px)").matches) return;
   if (!("gpu" in navigator)) return;
   const stage = canvas.parentElement;
   if (!stage) return;

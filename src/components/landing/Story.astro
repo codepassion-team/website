@@ -1,4 +1,6 @@
 ---
+import { Image } from "astro:assets";
+import logoHorizontal from "~/assets/brand/codepassion_logo_horizontal_whitefont.png";
 import { getLandingContent } from "~/data/landing-locales";
 import { translate, type Locale } from "~/data/landing-ui";
 interface Props {
@@ -16,11 +18,13 @@ const { chapters } = getLandingContent(locale);
     <div class="stage-halo" aria-hidden="true"></div>
     <canvas id="architecture-canvas" aria-hidden="true"></canvas>
     <a class="story-brand" href="#home" aria-label={t("CodePassion home")}>
-      <img
-        src="/brand/codepassion_logo_horizontal_whitefont.png"
+      <Image
+        src={logoHorizontal}
         alt=""
-        width="220"
-        height="84"
+        width={220}
+        height={84}
+        densities={[1, 2]}
+        loading="eager"
       />
     </a>
     <div class="static-sculpture" aria-hidden="true">
