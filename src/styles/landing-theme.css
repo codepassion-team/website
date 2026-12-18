@@ -641,7 +641,7 @@ h2 > span {
 
 /* Technologies */
 .technology-label .micro {
-  color: var(--faint);
+  color: var(--muted);
 }
 .technology-label h3 {
   font-size: 22px;
@@ -666,7 +666,7 @@ h2 > span {
 
 /* How we work and certificates */
 .approach-steps article > .micro {
-  color: var(--faint);
+  color: var(--muted);
 }
 .certification-strip {
   border-color: var(--line);
@@ -707,7 +707,7 @@ h2 > span {
 }
 .course-row > .micro,
 .course-row .eyebrow {
-  color: var(--faint);
+  color: var(--muted);
 }
 
 /* Contact */
@@ -741,5 +741,5 @@ h2 > span {
   color: var(--paper);
 }
 .footer-bottom {
-  color: var(--faint);
+  color: var(--muted);
 }
